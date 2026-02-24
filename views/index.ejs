@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<h1><i>Student Management System</i></h1>
+
+<a href="/add" class="btn">Add Student</a>
+
+<div class="card-container">
+    <% students.forEach(student => { %>
+        <div class="card">
+            <h3><%= student.name %></h3>
+            <p>Email: <%= student.email %></p>
+            <p>Course: <%= student.course %></p>
+            <p>Age: <%= student.age %></p>
+            <a href="/edit/<%= student._id %>" class="edit">Edit</a>
+            <form action="/delete/<%= student._id %>?_method=DELETE" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+        </div>
+    <% }) %>
+</div>
+</body>
+</html>

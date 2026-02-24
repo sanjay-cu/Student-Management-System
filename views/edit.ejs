@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<h1><i>Edit Student</i></h1>
+
+<form action="/edit/<%= student._id %>?_method=PUT" method="POST" class="form-box">
+    <input type="text" name="name" value="<%= student.name %>">
+    <input type="email" name="email" value="<%= student.email %>">
+    <input type="text" name="course" value="<%= student.course %>">
+    <input type="number" name="age" value="<%= student.age %>">
+    <button type="submit">Update</button>
+</form>
+</body>
+</html>
